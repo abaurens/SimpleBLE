@@ -1,9 +1,9 @@
-﻿-- SimpleBLE
+-- SimpleBLE
 
 require("premake", ">=5.0.0-beta6")
 
-require("premake/gen-export-header")
-require("premake/parse-version")
+require("./premake/gen-export-header")
+require("./premake/parse-version")
 
 GenerateExportHeader("simpleble", "export/simpleble/export.h")
 ParseVersion("SIMPLEBLE", "../VERSION")
