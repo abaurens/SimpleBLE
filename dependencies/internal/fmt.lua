@@ -1,4 +1,4 @@
-﻿-- FMT
+-- FMT
 
 project "fmt"
   kind "None"
@@ -33,3 +33,5 @@ project "fmt"
     defines {
       "FMT_HEADER_ONLY"
     }
+
+  usage ""

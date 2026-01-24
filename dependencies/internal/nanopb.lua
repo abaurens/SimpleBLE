@@ -1,9 +1,10 @@
-﻿-- NANOPB
+-- NANOPB
 
 project "nanopb"
   kind "StaticLib"
   language "C++"
   cppdialect "C++17"
+  staticruntime "On"
   systemversion "latest"
 
   targetdir ("%{wks.location}/bin/" .. outputdir .. "/%{prj.name}")
@@ -26,9 +27,19 @@ project "nanopb"
     "./src/nanopb/pb_encode.c"
   }
 
+  filter "configurations:Debug"
+    runtime "Debug"
+    symbols "On"
+
+  filter "configurations:Release"
+    runtime "Release"
+    optimize "On"
+
   usage "PUBLIC"
     includedirs { "./include" }
 
   usage "INTERFACE"
     links { "nanopb" }
     --includedirs { "./include" }
+
+  usage ""

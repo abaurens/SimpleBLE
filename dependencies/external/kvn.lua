@@ -1,4 +1,4 @@
-﻿-- KVN
+-- KVN
 
 project "kvn"
   kind "None"
@@ -19,3 +19,5 @@ project "kvn"
 
   usage "INTERFACE"
     includedirs { "./" }
+
+  usage ""

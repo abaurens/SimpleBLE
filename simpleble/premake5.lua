@@ -8,17 +8,11 @@ require("./premake/parse-version")
 GenerateExportHeader("simpleble", "export/simpleble/export.h")
 ParseVersion("SIMPLEBLE", "../VERSION")
 
-SIMPLEBLE_BACKEND_LINUX   = false
-SIMPLEBLE_BACKEND_WINDOWS = false
-SIMPLEBLE_BACKEND_MACOS   = false
-SIMPLEBLE_BACKEND_IOS     = false
-SIMPLEBLE_BACKEND_ANDROID = false
-
 project "simpleble"
   kind "StaticLib"
   language "C++"
   cdialect "C11"
-  cppdialect "C++17"
+  cppdialect "C++20"
   staticruntime "On"
   systemversion "latest"
 
@@ -101,6 +95,8 @@ project "simpleble"
     "./src/backends/dongl/protocol/simpleble.pb.c",
   }
 
+  -- Filters
+
   filter "system:linux"
     pic "On"
     defines {
@@ -135,10 +131,6 @@ project "simpleble"
       "_USE_MATH_DEFINES",
       "_CRT_SECURE_NO_WARNINGS"
     }
-    buildoptions {
-      "/utf-8",
-      "/Zc:char8_t-"
-    }
     callingconvention("Cdecl")
     exceptionhandling("Default")
     fatalwarnings("All")
@@ -167,7 +159,30 @@ project "simpleble"
     runtime "Release"
     optimize "On"
 
+  filter {}
+
+  -- Usage definitions
+
+  filter "system:linux"
+    usage "utf-8"
+    usage ""
+
+  filter "system:macosx"
+    usage "utf-8"
+    usage ""
+
+  filter "system:windows"
+    -- Add unicode support
+    usage "utf-8"
+      buildoptions {
+        "/utf-8",
+        "/Zc:char8_t-"
+      }
+    usage ""
+
+  filter {}
   usage "PUBLIC"
+    uses "utf-8"
     includedirs {
       "./include/",
       "./export/"
@@ -179,6 +194,8 @@ project "simpleble"
   usage "INTERFACE"
     links { "simpleble" }
     uses  { "kvn" }
+
+  usage ""
 
 group "Dependencies"
   include("../dependencies/dependencies.lua")
